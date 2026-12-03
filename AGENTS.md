@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+
+- Keep Safarama's homepage a single scroll-led route with its marketing content and interaction state colocated; this matches the supplied one-page brief and keeps trip discovery fast to use.
