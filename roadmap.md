@@ -1,0 +1,3 @@
+- [x] Improve Safarama motion, spacing, and quiz hover readability.
+- [x] Add an FAQ section with working WhatsApp contact buttons using +91 7240270252.
+- [x] Verify desktop/mobile rendering and interactions, then commit the changes.

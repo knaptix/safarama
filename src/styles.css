@@ -449,14 +449,14 @@
 }
 
 .section-pad {
-  padding-block: 6rem;
+  padding-block: 5.25rem;
 }
 
 .eyebrow {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.95rem;
   color: var(--muted-foreground);
   font-size: 0.76rem;
   font-weight: 700;
@@ -491,12 +491,12 @@
 
 .philosophy-copy {
   max-width: 34rem;
-  padding-top: 2rem;
+  padding-top: 1.5rem;
   line-height: 1.7;
 }
 
 .philosophy-copy p + p {
-  margin-top: 1rem;
+  margin-top: 0.8rem;
 }
 
 .philosophy-lead {
@@ -662,7 +662,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-block: 2rem 1.5rem;
+  margin-block: 1.75rem 1.3rem;
 }
 
 .filter-list {
@@ -788,7 +788,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
@@ -833,7 +833,7 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 0.65fr);
   grid-template-rows: 15rem 15rem;
   gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 2.2rem;
 }
 
 .destination-image {
@@ -930,7 +930,7 @@
 }
 
 .trips-lead {
-  margin-top: 1.5rem;
+  margin-top: 1.2rem;
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.4;
@@ -1063,7 +1063,7 @@
 
 .community-copy > p:not(.eyebrow) {
   max-width: 38rem;
-  margin-top: 1rem;
+  margin-top: 0.85rem;
   line-height: 1.65;
 }
 
@@ -1098,7 +1098,7 @@
 
 .about-copy > p:not(.eyebrow):not(.about-signoff) {
   max-width: 46rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   color: color-mix(in oklab, var(--brand-navy) 86%, transparent);
   line-height: 1.7;
 }
@@ -1107,7 +1107,7 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
@@ -1146,7 +1146,7 @@
 
 .quiz-footnote {
   display: block;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   color: color-mix(in oklab, var(--brand-navy) 75%, transparent);
   font-size: 0.8rem;
   font-weight: 700;
@@ -1177,6 +1177,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   text-align: left;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .quiz-choice-copy {
@@ -1214,6 +1215,7 @@
 .quiz-choice > svg {
   flex: 0 0 auto;
   width: 1rem;
+  transition: transform 180ms ease;
 }
 
 .quiz-result {
@@ -1248,6 +1250,108 @@
 
 .result-cta {
   justify-self: start;
+}
+
+.faq-section {
+  background: var(--brand-citron);
+  color: var(--brand-navy);
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 4rem;
+}
+
+.faq-intro .eyebrow {
+  color: color-mix(in oklab, var(--brand-navy) 74%, transparent);
+}
+
+.faq-intro .eyebrow > span:first-child {
+  color: var(--brand-orange);
+}
+
+.faq-intro .display-heading em {
+  color: var(--brand-orange);
+}
+
+.faq-intro > p:not(.eyebrow) {
+  max-width: 30rem;
+  margin-top: 0.9rem;
+  color: color-mix(in oklab, var(--brand-navy) 82%, transparent);
+  line-height: 1.6;
+}
+
+.faq-chat-cta {
+  display: grid;
+  justify-items: start;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+.faq-chat-cta > p {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.faq-whatsapp {
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.faq-list {
+  border-top: 1px solid color-mix(in oklab, var(--brand-navy) 32%, transparent);
+}
+
+.faq-item {
+  border-bottom: 1px solid color-mix(in oklab, var(--brand-navy) 32%, transparent);
+}
+
+.faq-item > summary {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 1rem;
+  min-height: 5rem;
+  padding-block: 0.85rem;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.faq-item > summary::marker {
+  content: "";
+}
+
+.faq-index {
+  color: var(--brand-orange);
+  font-size: 0.78rem;
+}
+
+.faq-item > summary > svg {
+  width: 1rem;
+  transition: transform 180ms ease;
+}
+
+.faq-item[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 2.5rem 1.2rem 3rem;
+  color: color-mix(in oklab, var(--brand-navy) 82%, transparent);
+  line-height: 1.6;
+}
+
+.faq-item[open] .faq-answer {
+  animation: faq-answer-in 220ms ease both;
+}
+
+@keyframes faq-answer-in {
+  from { opacity: 0; transform: translateY(-0.25rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .final-cta-section {
@@ -1413,11 +1517,88 @@
 
 .motion-ready .reveal-up:not(.is-visible) {
   opacity: 0;
-  transform: translateY(1.2rem);
+  transform: translateY(1rem) scale(0.99);
+  will-change: opacity, transform;
 }
 
 .reveal-up {
   transition: opacity 450ms ease, transform 550ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.reveal-up.is-visible {
+  will-change: auto;
+}
+
+.experience-grid .experience-card:nth-child(2),
+.faq-list .faq-item:nth-child(2) {
+  transition-delay: 70ms;
+}
+
+.experience-grid .experience-card:nth-child(3),
+.faq-list .faq-item:nth-child(3) {
+  transition-delay: 140ms;
+}
+
+.primary-cta,
+.header-cta,
+.mobile-book-cta,
+.final-button,
+.result-cta,
+.faq-whatsapp {
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.quiz-choice:not(.is-selected):is(:hover, :focus-visible) {
+  border-color: var(--brand-orange);
+  background-color: var(--brand-citron);
+  color: var(--brand-navy);
+  transform: translateY(-2px);
+}
+
+.quiz-choice.is-selected:is(:hover, :focus-visible) {
+  border-color: var(--brand-navy);
+  background-color: var(--brand-navy);
+  color: var(--background);
+}
+
+.quiz-choice:is(:hover, :focus-visible) > svg {
+  transform: translate(2px, -2px);
+}
+
+.faq-item > summary:is(:hover, :focus-visible) {
+  color: color-mix(in oklab, var(--brand-navy) 82%, var(--brand-orange));
+}
+
+.primary-cta:is(:hover, :focus-visible),
+.header-cta:is(:hover, :focus-visible),
+.mobile-book-cta:is(:hover, :focus-visible),
+.final-button:is(:hover, :focus-visible),
+.result-cta:is(:hover, :focus-visible),
+.faq-whatsapp:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+}
+
+.primary-cta:active,
+.header-cta:active,
+.mobile-book-cta:active,
+.final-button:active,
+.result-cta:active,
+.faq-whatsapp:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .experience-card {
+    transition: transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .experience-card:hover {
+    transform: translateY(-0.3rem);
+  }
+
+  .faq-item > summary:hover {
+    background-color: color-mix(in oklab, var(--background) 48%, var(--brand-citron));
+  }
 }
 
 @media (min-width: 640px) {
@@ -1464,7 +1645,7 @@
 
 @media (max-width: 767px) {
   .section-pad {
-    padding-block: 4.5rem;
+    padding-block: 3.8rem;
   }
 
   .hero-section {
@@ -1734,6 +1915,11 @@
     gap: 1.7rem;
   }
 
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
   .quiz-panel {
     padding: 0.8rem;
   }
@@ -1815,6 +2001,18 @@
 
   .display-heading {
     font-size: 2.35rem;
+  }
+
+  .faq-item > summary {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+    gap: 0.65rem;
+    font-size: 0.95rem;
+  }
+
+  .faq-answer {
+    padding-left: 2.15rem;
+    padding-right: 1rem;
+    font-size: 0.9rem;
   }
 
   .experience-grid {

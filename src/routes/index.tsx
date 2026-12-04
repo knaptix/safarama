@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, MapPin, Menu, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, MapPin, Menu, MessageCircle, Sparkles, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import campPhoto from "@/assets/safarama-camp.webp.asset.json";
@@ -117,6 +117,27 @@ const values = [
   ["05", "Thoughtfully planned journeys", "Good details make more room for the moments that matter."],
 ];
 
+const whatsappUrl =
+  "https://wa.me/917240270252?text=Hi%20Safarama%2C%20I%20have%20a%20question%20about%20your%20trips.";
+
+const faqItems = [
+  {
+    question: "Can I join a trip on my own?",
+    answer:
+      "Yes. Come independently and meet like-minded travellers through shared group experiences.",
+  },
+  {
+    question: "What kind of experiences can I explore?",
+    answer:
+      "From Himalayan treks and camping to outdoor adventures, local culture, offbeat places and group travel, there are different ways to get out there.",
+  },
+  {
+    question: "How do I find the right trip?",
+    answer:
+      "Start with the travel-style quiz or message our team on WhatsApp. We’ll help you find an experience that fits what excites you.",
+  },
+];
+
 export const Route = createFileRoute("/")({
   component: SafaramaHomePage,
   head: () => ({
@@ -156,7 +177,7 @@ function SafaramaHomePage() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
-    const revealItems = document.querySelectorAll<HTMLElement>(".reveal-up");
+    const revealItems = document.querySelectorAll<HTMLElement>(".reveal-up:not(.is-visible)");
     if (revealItems.length === 0) return;
 
     document.documentElement.classList.add("motion-ready");
@@ -173,7 +194,7 @@ function SafaramaHomePage() {
 
     revealItems.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
-  }, []);
+  }, [activeFilter]);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -190,6 +211,7 @@ function SafaramaHomePage() {
             <a href="#story" className="nav-link">Our story</a>
             <a href="#destinations" className="nav-link">Destinations</a>
             <a href="#experiences" className="nav-link">Experiences</a>
+            <a href="#faq" className="nav-link">FAQs</a>
             <a href="#contact" className="nav-link">Contact</a>
           </nav>
 
@@ -222,6 +244,7 @@ function SafaramaHomePage() {
           <a href="#story" onClick={closeMenu}>Our story <ArrowUpRight aria-hidden="true" /></a>
           <a href="#destinations" onClick={closeMenu}>Destinations <ArrowUpRight aria-hidden="true" /></a>
           <a href="#experiences" onClick={closeMenu}>Experiences <ArrowUpRight aria-hidden="true" /></a>
+          <a href="#faq" onClick={closeMenu}>FAQs <ArrowUpRight aria-hidden="true" /></a>
           <a href="#contact" onClick={closeMenu}>Contact <ArrowUpRight aria-hidden="true" /></a>
           <Button asChild className="mobile-book-cta min-h-11 rounded-full bg-brand-orange font-bold text-brand-navy shadow-none hover:bg-brand-orange/90">
             <a href="#trips" onClick={closeMenu}>Book a trip <ArrowUpRight aria-hidden="true" /></a>
@@ -486,6 +509,36 @@ function SafaramaHomePage() {
           </div>
         </section>
 
+        <section id="faq" className="faq-section section-pad" aria-labelledby="faq-title">
+          <div className="site-container faq-layout">
+            <div className="faq-intro reveal-up">
+              <p className="eyebrow"><span>09</span> The little things worth knowing</p>
+              <h2 id="faq-title" className="display-heading font-display font-bold">Good questions. <em>Great trips.</em></h2>
+              <p>Still deciding where to begin? Find a quick answer, or talk it through with the Safarama team.</p>
+              <div className="faq-chat-cta">
+                <p>We’re one message away.</p>
+                <Button asChild className="faq-whatsapp min-h-12 rounded-full bg-brand-navy px-5 font-bold text-background shadow-none hover:bg-brand-navy/90">
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle aria-hidden="true" /> Ask Safarama on WhatsApp <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <div className="faq-list">
+              {faqItems.map((item, index) => (
+                <details className="faq-item reveal-up" key={item.question}>
+                  <summary>
+                    <span className="faq-index">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{item.question}</span>
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <div className="faq-answer"><p>{item.answer}</p></div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="final-cta-section section-pad" aria-labelledby="final-cta-title">
           <div className="site-container final-cta-layout">
             <div className="final-cta-copy reveal-up">
@@ -522,7 +575,7 @@ function SafaramaHomePage() {
           <div className="footer-column footer-connect">
             <h2>Follow our journey</h2>
             <p>Have a question or planning your next adventure? Find Safarama on Instagram, YouTube, WhatsApp and LinkedIn.</p>
-            <a className="footer-contact-link" href="#quiz">Find your next experience <ArrowUpRight aria-hidden="true" /></a>
+            <a className="footer-contact-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp <ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
         <div className="site-container footer-bottom">
