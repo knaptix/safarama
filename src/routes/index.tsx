@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, MapPin, Menu, MessageCircle, Sparkles, X } from "lucide-react";
 
@@ -117,8 +117,65 @@ const values = [
   ["05", "Thoughtfully planned journeys", "Good details make more room for the moments that matter."],
 ];
 
-const whatsappUrl =
-  "https://wa.me/917240270252?text=Hi%20Safarama%2C%20I%20have%20a%20question%20about%20your%20trips.";
+const safaramaWhatsAppNumber = "917240270252";
+const makeWhatsAppUrl = (message: string) =>
+  `https://wa.me/${safaramaWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+const whatsappUrl = makeWhatsAppUrl("Hi Safarama, I have a question about your trips.");
+
+const floatingWhatsAppActions = [
+  {
+    label: "Explore available trips",
+    source: "floating_contact_explore_trips",
+    message:
+      "Hey Safarama! I'm interested in exploring your upcoming trips. Could you share the details?",
+  },
+  {
+    label: "Ask about a booking",
+    source: "floating_contact_booking_question",
+    message:
+      "Hey Safarama! I'm interested in booking a trip. Could you help me with the available options and next steps?",
+  },
+  {
+    label: "Talk to our team",
+    source: "floating_contact_talk_to_team",
+    message:
+      "Hey Safarama! I'd like to speak with your team about planning my next adventure. Could someone help me?",
+  },
+];
+
+function recordWhatsAppEnquiry(source: string) {
+  if (typeof window === "undefined") return;
+
+  const analyticsWindow = window as Window & {
+    Cookiebot?: { consent?: { statistics?: boolean } };
+    __safaramaAnalyticsConsent?: boolean;
+    dataLayer?: Array<Record<string, string>>;
+  };
+  const analyticsConsentGranted =
+    analyticsWindow.Cookiebot?.consent?.statistics === true ||
+    analyticsWindow.__safaramaAnalyticsConsent === true;
+
+  if (!analyticsConsentGranted || !analyticsWindow.dataLayer) return;
+
+  analyticsWindow.dataLayer.push({
+    event: "safarama_whatsapp_click",
+    enquiry_source: source,
+  });
+}
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="currentColor"
+      focusable="false"
+      viewBox="0 0 24 24"
+    >
+      <path d="M20.52 3.48A11.91 11.91 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.57 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.16-3.44-8.42ZM12.06 21.76c-1.78 0-3.52-.48-5.03-1.4l-.36-.21-3.74.98 1-3.65-.24-.37a9.82 9.82 0 0 1-1.51-5.2c0-5.43 4.43-9.86 9.88-9.86 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.44-4.43 9.87-9.88 9.87Zm5.42-7.38c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.48-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.68-1.63-.93-2.23-.24-.59-.49-.51-.68-.52-.17-.01-.37-.01-.57-.01s-.52.08-.8.37c-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.78-.73 2.03-1.44.25-.71.25-1.32.17-1.44-.07-.13-.27-.2-.57-.35Z" />
+    </svg>
+  );
+}
 
 const faqItems = [
   {
@@ -168,6 +225,10 @@ function SafaramaHomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<ExperienceFilter>("All");
   const [selectedStyle, setSelectedStyle] = useState<string | null>(null);
+  const [whatsappPanelOpen, setWhatsappPanelOpen] = useState(false);
+  const [whatsappPanelPinned, setWhatsappPanelPinned] = useState(false);
+  const whatsappDockRef = useRef<HTMLDivElement>(null);
+  const whatsappToggleRef = useRef<HTMLButtonElement>(null);
   const visibleExperiences = experiences.filter(
     (experience) => activeFilter === "All" || experience.category === activeFilter,
   );
@@ -195,6 +256,30 @@ function SafaramaHomePage() {
     revealItems.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, [activeFilter]);
+
+  useEffect(() => {
+    if (!whatsappPanelOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setWhatsappPanelOpen(false);
+      setWhatsappPanelPinned(false);
+      whatsappToggleRef.current?.focus();
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !whatsappDockRef.current?.contains(event.target)) {
+        setWhatsappPanelOpen(false);
+        setWhatsappPanelPinned(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [whatsappPanelOpen]);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -518,7 +603,12 @@ function SafaramaHomePage() {
               <div className="faq-chat-cta">
                 <p>We’re one message away.</p>
                 <Button asChild className="faq-whatsapp min-h-12 rounded-full bg-brand-navy px-5 font-bold text-background shadow-none hover:bg-brand-navy/90">
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={whatsappUrl}
+                    onClick={() => recordWhatsAppEnquiry("faq_contact")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <MessageCircle aria-hidden="true" /> Ask Safarama on WhatsApp <ArrowUpRight aria-hidden="true" />
                   </a>
                 </Button>
@@ -575,7 +665,15 @@ function SafaramaHomePage() {
           <div className="footer-column footer-connect">
             <h2>Follow our journey</h2>
             <p>Have a question or planning your next adventure? Find Safarama on Instagram, YouTube, WhatsApp and LinkedIn.</p>
-            <a className="footer-contact-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp <ArrowUpRight aria-hidden="true" /></a>
+            <a
+              className="footer-contact-link"
+              href={whatsappUrl}
+              onClick={() => recordWhatsAppEnquiry("footer_contact")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat with us on WhatsApp <ArrowUpRight aria-hidden="true" />
+            </a>
           </div>
         </div>
         <div className="site-container footer-bottom">
@@ -584,6 +682,99 @@ function SafaramaHomePage() {
           <a href="#top">Back to the top <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </footer>
+
+      <div
+        ref={whatsappDockRef}
+        className={`whatsapp-dock${whatsappPanelOpen ? " is-open" : ""}`}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget) && !whatsappPanelPinned) {
+            setWhatsappPanelOpen(false);
+          }
+        }}
+        onFocusCapture={() => setWhatsappPanelOpen(true)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setWhatsappPanelOpen(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse" && !whatsappPanelPinned) {
+            setWhatsappPanelOpen(false);
+          }
+        }}
+      >
+        <section
+          id="whatsapp-contact-panel"
+          className="whatsapp-panel"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="whatsapp-panel-title"
+          aria-describedby="whatsapp-panel-copy"
+          aria-hidden={!whatsappPanelOpen}
+          inert={!whatsappPanelOpen}
+        >
+          <div className="whatsapp-panel-heading">
+            <div className="whatsapp-panel-copy">
+              <span className="whatsapp-panel-kicker">A little help goes a long way</span>
+              <h2 id="whatsapp-panel-title">Planning your next adventure?</h2>
+              <p id="whatsapp-panel-copy">
+                We're just one message away. Let's find your kind of somewhere.
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="whatsapp-close min-h-10 min-w-10 rounded-full border-border bg-background text-foreground hover:bg-muted"
+              aria-label="Close WhatsApp contact panel"
+              onClick={() => {
+                setWhatsappPanelOpen(false);
+                setWhatsappPanelPinned(false);
+                whatsappToggleRef.current?.focus();
+              }}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="whatsapp-actions" aria-label="WhatsApp enquiry options">
+            {floatingWhatsAppActions.map((action) => (
+              <Button
+                key={action.source}
+                asChild
+                variant="outline"
+                className="whatsapp-action min-h-12 w-full justify-between rounded-md border-border bg-background px-3 text-left text-foreground shadow-none hover:border-brand-whatsapp hover:bg-brand-whatsapp/20"
+              >
+                <a
+                  href={makeWhatsAppUrl(action.message)}
+                  onClick={() => recordWhatsAppEnquiry(action.source)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{action.label}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+            ))}
+          </div>
+          <p className="whatsapp-panel-footnote">
+            <WhatsAppIcon /> Opens WhatsApp with a ready-to-send message
+          </p>
+        </section>
+        <Button
+          ref={whatsappToggleRef}
+          type="button"
+          className="whatsapp-toggle size-14 min-h-14 min-w-14 rounded-full border-0 bg-brand-whatsapp p-0 text-brand-navy shadow-none hover:bg-brand-whatsapp/90"
+          aria-label={whatsappPanelOpen ? "Close WhatsApp contact panel" : "Open WhatsApp contact panel"}
+          aria-haspopup="dialog"
+          aria-expanded={whatsappPanelOpen}
+          aria-controls="whatsapp-contact-panel"
+          onClick={() => {
+            const shouldPinOpen = !whatsappPanelPinned;
+            setWhatsappPanelPinned(shouldPinOpen);
+            setWhatsappPanelOpen(shouldPinOpen);
+          }}
+        >
+          <WhatsAppIcon className="whatsapp-toggle-icon" />
+        </Button>
+      </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
-- [x] Improve Safarama motion, spacing, and quiz hover readability.
-- [x] Add an FAQ section with working WhatsApp contact buttons using +91 7240270252.
-- [x] Verify desktop/mobile rendering and interactions, then commit the changes.
+- [ ] Add the floating Safarama WhatsApp panel with consent-gated enquiry-source tracking.
+- [ ] Build trip filters and cards from confirmed departure data (waiting for the verified trip list).
+- [ ] Include the full AI travel assistant only if the user confirms that higher-cost scope.
+- [ ] Verify desktop/mobile contact behavior, consent-gated events, and existing route tests; commit the finished work.
