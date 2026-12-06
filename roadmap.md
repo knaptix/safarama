@@ -1,4 +1,5 @@
-- [ ] Add the floating Safarama WhatsApp panel with consent-gated enquiry-source tracking.
-- [ ] Build trip filters and cards from confirmed departure data (waiting for the verified trip list).
-- [ ] Include the full AI travel assistant only if the user confirms that higher-cost scope.
-- [ ] Verify desktop/mobile contact behavior, consent-gated events, and existing route tests; commit the finished work.
+- [ ] Verify and finish the floating Safarama WhatsApp panel with consent-gated enquiry-source tracking.
+- [ ] Build discovery for the single Mago Valley trip using only verified details; confirm missing dates, prices, seats, and itinerary with the user/team.
+- [ ] Add the supplied song, accessible play/pause, consent-free local playback, and a short reduced-motion-aware Safarama entrance animation.
+- [ ] Add social links, confirmed payment logos, and a Trustpilot link only when official accounts/profile URLs are verified.
+- [ ] Verify desktop/mobile contact, music, entrance, and footer behavior; run route tests and commit the finished work.
