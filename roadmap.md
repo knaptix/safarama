@@ -1,5 +1,6 @@
 - [ ] Verify and finish the floating Safarama WhatsApp panel with consent-gated enquiry-source tracking.
-- [ ] Build discovery for the single Mago Valley trip using only verified details; confirm missing dates, prices, seats, and itinerary with the user/team.
-- [ ] Add the supplied song, accessible play/pause, consent-free local playback, and a short reduced-motion-aware Safarama entrance animation.
-- [ ] Add social links, confirmed payment logos, and a Trustpilot link only when official accounts/profile URLs are verified.
+- [ ] Build discovery for the single Mago Valley trip using only verified details; confirmed operational data is still needed.
+- [ ] Add the supplied song, accessible play/pause, first-interaction autoplay fallback, and reduced-motion-aware Safarama entrance animation.
+- [ ] Add the five official social icons now; connect Safarama’s profile URLs when the user shares them.
+- [ ] Add supported payment-method marks and a neutral Trustpilot preview with no rating; connect its official profile URL when supplied.
 - [ ] Verify desktop/mobile contact, music, entrance, and footer behavior; run route tests and commit the finished work.
